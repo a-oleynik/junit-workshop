@@ -1,12 +1,12 @@
 # Junie Guidelines — JUnit Workshop
 
 ## Project purpose
-A hands-on Java workshop demonstrating the full JUnit feature set across JUnit 4, JUnit 5, and JUnit 6. Used as companion material for a tech talk comparing JUnit 6 with TestNG 7. **This branch targets JUnit 5 (5.14.4)**; the `master` branch targets JUnit 6 (6.1.3).
+A hands-on Java workshop demonstrating the full JUnit feature set across JUnit 4, JUnit 5, and JUnit 6. Used as companion material for a tech talk comparing JUnit 6 with TestNG 7. **This branch targets JUnit 5 (5.14.5)**; the `master` branch targets JUnit 6 (6.1.3).
 
 ## Stack
 - **Java 21** — language level, no preview features
 - **Maven 3.9.12 / Gradle 9.6.0** with Maven & Gradle Wrappers (`mvnw` / `mvnw.cmd`, `gradlew` / `gradlew.bat`)
-- **JUnit 5.14.4** — Jupiter API, params, platform-suite (versions managed via `junit-bom` BOM)
+- **JUnit 5.14.5** — Jupiter API, params, platform-suite (versions managed via `junit-bom` BOM)
 - **JUnit Pioneer 2.3.0** — `@RetryingTest`, `@CartesianTest`
 - **junit-jupiter-params-dataprovider 2.12** — TNG-style `@DataProvider` for Jupiter
 - **AssertJ 3.27.7** — fluent assertions, `SoftAssertions`, `BDDSoftAssertions`

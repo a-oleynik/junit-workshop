@@ -6,7 +6,7 @@
 
 Companion learning path for **JUnit 6 from Scratch: What a Test Framework Actually Does**
 (`JUnit_6_from_scratch`). The article describes JUnit 6; the examples in this
-branch run on **JUnit 5.14.4**. Follow the same chapter order, starting with manual
+branch run on **JUnit 5.14.5**. Follow the same chapter order, starting with manual
 checks and the problem of test discovery.
 
 The article uses Calculator as its running example. The mapping below connects
@@ -43,7 +43,7 @@ Chapter 13 starts with `LoggingExtension`: a `BeforeEachCallback` registered via
 management and outcome observation examples, continue with
 [advanced extensions](../../README.md#6-custom-junit-5-extensions).
 
-For a JUnit 5.14.4 adaptation of the article's minimal JUnit 6 project appendix,
+For a JUnit 5.14.5 adaptation of the article's minimal JUnit 6 project appendix,
 use [Quick Start](../../README.md#-quick-start), [pom.xml](../../pom.xml), and
 [build.gradle](../../build.gradle). For chapter 11 on parallel execution, return to [junit-platform.properties](../../src/test/resources/junit-platform.properties),
 the commented alternative configuration in those build files, and the [parallel execution notes](../../README.md#9-parallel-execution).
@@ -64,7 +64,7 @@ junit.jupiter.execution.parallel.mode.classes.default=concurrent
 
 Top-level test classes may run in parallel; methods within each class run
 sequentially by default. Explicit `@Execution` annotations can override these modes.
-These three settings also work in JUnit 5.14.4. The workshop additionally selects
+These three settings also work in JUnit 5.14.5. The workshop additionally selects
 the `dynamic` strategy for parallelism; this does not enable parallel methods.
 For the optional configuration that allows both classes and methods to run concurrently, see
 [Advanced: parallel classes and methods](../../README.md#advanced-parallel-classes-and-methods).

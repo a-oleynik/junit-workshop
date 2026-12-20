@@ -8,7 +8,7 @@ version = '2.0-SNAPSHOT'
 description = 'JUnit 5 workshop examples'
 
 def versions = [
-        junit          : '5.14.4',
+        junit          : '5.14.5',
         dataProvider    : '2.12',
         openCsv         : '5.12.0',
         assertJ         : '3.27.7',

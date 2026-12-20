@@ -88,7 +88,7 @@ for `getOrComputeIfAbsent`, automatic cleanup, and the scope of a shared resourc
 
 ## Documentation
 
-- [JUnit automatic extension registration](https://docs.junit.org/5.14.4/extensions/registering-extensions.html#automatic-extension-registration)
+- [JUnit automatic extension registration](https://docs.junit.org/5.14.5/extensions/registering-extensions.html#automatic-extension-registration)
 - [Java ServiceLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ServiceLoader.html)
 
 [Back to the README learning path](../../README.md#13-automatic-extension-registration-serviceloader)

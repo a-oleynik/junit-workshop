@@ -74,12 +74,12 @@ public class SuiteExtensionFirstTest {
 ```
 
 > **ℹ️ JUnit 5 API:** This branch uses `getOrComputeIfAbsent(K, Function, Class<V>)`,
-> which is available in JUnit 5.14.4.
+> which is available in JUnit 5.14.5.
 > In JUnit 6, the replacement is `computeIfAbsent(K, Function, Class<V>)`;
 > that method is not available in JUnit 5.
 
-See [keeping state and closing resources in extensions](https://docs.junit.org/5.14.4/extensions/keeping-state-in-extensions.html)
-and the [Store API](https://docs.junit.org/5.14.4/api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.Store.html).
+See [keeping state and closing resources in extensions](https://docs.junit.org/5.14.5/extensions/keeping-state-in-extensions.html)
+and the [Store API](https://docs.junit.org/5.14.5/api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.Store.html).
 
 ## Several executions in one JVM
 
@@ -105,8 +105,8 @@ can involve engines other than Jupiter.
 This workshop does not implement that listener; it is included here to explain
 the difference in scope.
 
-See the [LauncherSession API](https://docs.junit.org/5.14.4/api/org.junit.platform.launcher/org/junit/platform/launcher/LauncherSession.html)
-and [LauncherSessionListener API](https://docs.junit.org/5.14.4/api/org.junit.platform.launcher/org/junit/platform/launcher/LauncherSessionListener.html).
+See the [LauncherSession API](https://docs.junit.org/5.14.5/api/org.junit.platform.launcher/org/junit/platform/launcher/LauncherSession.html)
+and [LauncherSessionListener API](https://docs.junit.org/5.14.5/api/org.junit.platform.launcher/org/junit/platform/launcher/LauncherSessionListener.html).
 
 ## Registration does not define resource lifetime
 
@@ -122,7 +122,7 @@ In this example, the root store determines when the resource is created and clos
 | `LauncherSessionListener`                     | Opening and closing the launcher session, which can contain several test executions.          |
 | ServiceLoader                                 | Extension discovery and registration; no separate lifecycle for the shared resource.          |
 
-See [automatic extension registration](https://docs.junit.org/5.14.4/extensions/registering-extensions.html#automatic-extension-registration).
+See [automatic extension registration](https://docs.junit.org/5.14.5/extensions/registering-extensions.html#automatic-extension-registration).
 For the provider file and activation steps, see the [automatic registration walkthrough](extension-and-listener-registration.md).
 Return to the README's [suite lifecycle example](../../README.md#11-suite-lifecycle-beforesuite--aftersuite)
 or [automatic registration demo](../../README.md#13-automatic-extension-registration-serviceloader).
