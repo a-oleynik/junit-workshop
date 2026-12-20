@@ -89,8 +89,8 @@ This repository contains examples for multiple JUnit versions, each on its own b
 
 | Branch                                                                          | JUnit version        | Description                                                               |
 |---------------------------------------------------------------------------------|----------------------|---------------------------------------------------------------------------|
-| [`master`](https://github.com/a-oleynik/junit-workshop/tree/master)             | **JUnit 6** (6.1.3)  | Latest JUnit 6 features                                                   |
-| [`junit-5.14.4`](https://github.com/a-oleynik/junit-workshop/tree/junit-5.14.4) | **JUnit 5** (5.14.4) | Stable JUnit 5 examples — the most widely used version                    |
+| [`master`](https://github.com/a-oleynik/junit-workshop/tree/master)             | **JUnit 6** (6.2.0-M1)  | Latest JUnit 6 features                                                   |
+| [`junit-5.14.5`](https://github.com/a-oleynik/junit-workshop/tree/junit-5.14.5) | **JUnit 5** (5.14.5) | Stable JUnit 5 examples — the most widely used version                    |
 | [`junit-4.13.2`](https://github.com/a-oleynik/junit-workshop/tree/junit-4.13.2) | **JUnit 4** (4.13.2) | Current branch — legacy JUnit 4 examples — useful for migration reference |
 
 [⬆ Back to Table of Contents](#-table-of-contents)
@@ -627,7 +627,7 @@ or both to parallelize both levels. If both are false, execution is sequential.
 When using this alternative, edit the parameters in that block directly;
 `-Dparallel` and `-DthreadCount` do not override its explicit values. Set
 `junit.vintage.execution.parallel.enabled=false` in the block to disable it.
-See [Vintage parallel execution](https://docs.junit.org/5.14.4/migrating-from-junit4.html#parallel-execution).
+See [Vintage parallel execution](https://docs.junit.org/5.14.5/migrating-from-junit4.html#parallel-execution).
 
 **Gradle — parallel classes in separate JVMs**
 
