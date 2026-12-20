@@ -6,7 +6,7 @@ A hands-on Java workshop demonstrating the full JUnit feature set across JUnit 4
 ## Stack
 - **Java 21** — language level, no preview features
 - **Maven 3.9.12 / Gradle 9.6.0** with Maven & Gradle Wrappers (`mvnw` / `mvnw.cmd`, `gradlew` / `gradlew.bat`)
-- **JUnit 6.1.3** — Jupiter API, params, platform-suite (versions managed via `junit-bom` BOM)
+- **JUnit 6.2.0-M1** — Jupiter API, params, platform-suite (versions managed via `junit-bom` BOM)
 - **JUnit Pioneer 2.3.0** — `@RetryingTest`, `@CartesianTest`
 - **junit-jupiter-params-dataprovider 2.12** — TNG-style `@DataProvider` for Jupiter
 - **AssertJ 3.27.7** — fluent assertions, `SoftAssertions`, `BDDSoftAssertions`
