@@ -1,0 +1,19 @@
+name: JUnit by category
+run-name: 'JUnit categories — ${{ inputs.groups }}'
+on:
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: 'Fully qualified JUnit 4 category class name, e.g. com.oleynik.qa.workshop.junit.topics.grouping.categories.SmokeTests'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  by-category:
+    uses: ./.github/workflows/maven-tests.yml
+    with:
+      groups: ${{ inputs.groups }}
+      by-category: true

@@ -1,6 +1,6 @@
 # JUnit 6, JUnit 5 & JUnit 4 — Java Tutorials, Examples & Workshops
 
-[![Java CI with Maven](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml/badge.svg)](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml)
+[![JUnit regression](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml/badge.svg)](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml)
 [![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![Gradle](https://img.shields.io/badge/Gradle-9.6.0-02303A.svg)](https://gradle.org/)
@@ -175,6 +175,7 @@ gradlew.bat clean test
 
 ```text
 .github/
+├── workflows/               # Regression, category selection, shared test steps and PR compilation
 └── copilot-instructions.md  # GitHub Copilot workspace instructions (always-on)
 .junie/
 └── guidelines.md            # JetBrains Junie project guidelines
@@ -1071,46 +1072,38 @@ for both approaches and the different Gradle behavior.
 
 ## 🚦 CI / CD
 
-This project uses **GitHub Actions** with a manually triggered workflow.
-
-### Workflow — `maven.yml`
-
-Triggered manually from **Actions → Run workflow** on GitHub.
-
-| Input    | Required | Description                                                                                                                                                                     |
-|----------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `groups` | No       | Category filter for the by-category job (fully-qualified class name, e.g. `com.oleynik.qa.workshop.junit.topics.grouping.categories.SmokeTests`). Leave empty to skip that job. |
+GitHub Actions uses Temurin JDK 17 and the Maven Wrapper. The Gradle commands below run the corresponding checks locally.
 
 ### Jobs
 
-| Job          | Name                          | Runs when                             | Maven command                            | Equivalent Gradle command                                                         |
-|--------------|-------------------------------|---------------------------------------|------------------------------------------|-----------------------------------------------------------------------------------|
-| `regression` | Regression — all tests        | Always                                | `./mvnw -B clean site`                   | `./gradlew --no-daemon clean test`                                                |
-| `by-tag`     | By category — `{groups}`      | Only when `groups` input is filled in | `./mvnw -B clean site -Dgroups={groups}` | `./gradlew --no-daemon clean test -DincludeCategories={groups}`                   |
+| Workflow | Trigger and scope | Equivalent local Gradle command |
+|----------|-------------------|---------------------------------|
+| [JUnit regression](.github/workflows/maven.yml) | Manual, no inputs. Runs the full test suite, including uncategorized tests and suite examples. | `./gradlew --no-daemon clean test` |
+| [JUnit by category](.github/workflows/maven-groups.yml) | Manual, requires `groups`. Runs tests annotated with the selected JUnit 4 category. | `./gradlew --no-daemon clean test -DincludeCategories=com.oleynik.qa.workshop.junit.topics.grouping.categories.SmokeTests` |
+| [Pull request compilation](.github/workflows/pr-compile.yml) | Automatic on pull requests and merge queue checks. Runs `./mvnw -B clean test-compile` to compile main and test sources without executing tests. | `./gradlew --no-daemon clean testClasses` |
 
-The current GitHub Actions workflow executes the Maven commands; the Gradle column shows the equivalent commands for
-local use or for adding a Gradle-based workflow later.
-
-Each job uploads two artifacts after completion — including on failure (`if: always()`):
-
-| Artifact                                        | Source path                | Contents                                                               |
-|-------------------------------------------------|----------------------------|------------------------------------------------------------------------|
-| `surefire-report` / `surefire-report-{tag}`     | `target/site/`             | Full HTML report — open `surefire.html` in a browser            |
-| `junit-xml-results` / `junit-xml-results-{tag}` | `target/surefire-reports/` | Raw JUnit XML files — compatible with CI dashboards and report parsers |
+Both manual workflows call [maven-tests.yml](.github/workflows/maven-tests.yml). It runs `./mvnw -B clean test -DfailIfNoTests=true` and passes the fully qualified category class name as a single `-Dgroups` argument for filtered runs. All three Maven category filters (`-Dgroups`, `-P smoke`, and `-P regression`) exclude the suite examples and two uncategorized examples, `JUnitParamsTest` and `NestedTest`. Their custom runners can execute tests outside the selected category. Full regression includes both examples. A failed test or a filter matching zero tests fails the run.
 
 ### How to trigger
 
-1. Go to the **Actions** tab on GitHub
-2. Select **Java CI with Maven** in the left panel
-3. Click **Run workflow**
-4. Optionally fill in the **`groups`** field with a fully-qualified category class name (e.g. `com.oleynik.qa.workshop.junit.topics.grouping.categories.SmokeTests`) to also run the by-category job
-5. Click **Run workflow**
+1. Go to the **Actions** tab on GitHub.
+2. Select **JUnit regression** in the left panel for all tests, or **JUnit by category** for a filtered run.
+3. Click **Run workflow** to open the form.
+4. For **JUnit by category**, fill in the required **`groups`** field with the full name of a category marker interface, such as `com.oleynik.qa.workshop.junit.topics.grouping.categories.SmokeTests` or `com.oleynik.qa.workshop.junit.topics.grouping.categories.RegressionTests`.
+5. Click **Run workflow** to start the selected workflow.
 
 ### Downloading the reports
 
-1. Click the completed workflow run
-2. Scroll to **Artifacts** → download **`surefire-report`** (HTML) or **`junit-xml-results`** (XML)
-3. Open `surefire.html` in a browser
+1. Open the completed **JUnit regression** or **JUnit by category** run in **Actions**.
+2. Scroll to **Artifacts** and download **`surefire-report`** (HTML) or **`junit-xml-results`** (XML).
+3. Extract the archive. For the HTML report, open `surefire.html` in a browser. For XML results, use the `TEST-*.xml` files with your CI dashboard or report parser.
+
+| Artifact | Source path | Contents |
+|----------|-------------|----------|
+| `surefire-report` | `target/site/` | Maven site with the Surefire HTML report |
+| `junit-xml-results` | `target/surefire-reports/` | Raw JUnit XML results and Surefire text reports |
+
+When Surefire produces XML results, `./mvnw -B site -DskipTests` builds the HTML report from those results. Both test workflows attempt to upload available reports even on failure and retain them for 14 days.
 
 ### Generating the report locally
 
@@ -1137,7 +1130,7 @@ This project ships instruction files for AI coding assistants so they automatica
 
 | File                              | Tool            | Purpose                                                                                                        |
 |-----------------------------------|-----------------|----------------------------------------------------------------------------------------------------------------|
-| `AGENTS.md`                       | Any AI Agent    | Task recipes and conventions for AI coding agents — add a test class, extension, data provider, tag, etc.      |
+| `AGENTS.md`                       | Any AI Agent    | Task recipes and conventions for AI coding agents — add a test class, extension, data provider, category, etc.      |
 | `.github/copilot-instructions.md` | GitHub Copilot  | Always-on workspace instructions — injected into every Copilot suggestion and chat turn                        |
 | `.junie/guidelines.md`            | JetBrains Junie | Project guidelines Junie reads before generating code                                                          |
 

@@ -106,14 +106,11 @@ JUnit 4 has **no native `@BeforeSuite` / `@AfterSuite`** annotations. Three appr
 3. **`JUnitCore` + `RunListener`** (see `JUnitCoreRunnerTest`): programmatic execution with a `RunListener` scoped to the selected `core.run(...)` call.
 
 ## CI / CD
-- Workflow file: `.github/workflows/maven.yml`
-- Triggered **manually only** via `workflow_dispatch` (Actions → Run workflow on GitHub)
-- Input: `groups` (optional) — category filter for the by-category job; must be a fully-qualified class name (e.g. `com.oleynik.qa.workshop.junit.topics.grouping.categories.SmokeTests`)
-- Two jobs:
-  - `regression` — always runs all tests: `./mvnw -B clean site`
-  - `by-tag` — runs only when `groups` is provided: `./mvnw -B clean site -Dgroups={groups}`
-- Each job uploads `target/site/` as `surefire-report[-{tag}]` and `target/surefire-reports/` as `junit-xml-results[-{tag}]`, both with 14-day retention and `if: always()`
-- Do **not** change the build command from `site` to `test` — the artifact upload depends on the site report being generated
+
+- Run **JUnit regression** manually for all tests, or **JUnit by category** with the fully qualified category marker interface name in `groups` (for example `com.oleynik.qa.workshop.junit.topics.grouping.categories.SmokeTests`).
+- Both call `.github/workflows/maven-tests.yml`. Keep the test step and the Maven site step separate so failures propagate and the HTML report uses the same Surefire results.
+- Upload available HTML (`surefire-report`) and XML (`junit-xml-results`) artifacts even on failure. Retain them for 14 days.
+- **Pull request compilation** runs `./mvnw -B clean test-compile` on `pull_request` and `merge_group` events. See the [CI / CD section in README](../README.md#-ci--cd) for the workflow files and commands.
 
 ## Maven commands (quick reference)
 ```bash
@@ -162,4 +159,4 @@ JUnit 4 has **no native `@BeforeSuite` / `@AfterSuite`** annotations. Three appr
 - For documentation-only changes, check relative links, heading anchors, and consistency with the actual source/build files. If runnable commands are added or changed, execute the corresponding commands for both build tools.
 - Check actual test counts, callback output, and reports when these are part of the example; build success alone is not sufficient.
 - Report Maven and Gradle validation separately, including commands run, results, and any verification that could not be completed.
-- The current GitHub Actions workflow runs Maven only. It does not replace local Gradle validation.
+- The GitHub Actions workflows use Maven. Validate Gradle locally with the wrapper.
