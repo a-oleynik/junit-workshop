@@ -124,7 +124,7 @@ In this example, the root store determines when the resource is created and clos
 
 See [automatic extension registration](https://docs.junit.org/5.14.5/extensions/registering-extensions.html#automatic-extension-registration).
 For the provider file and activation steps, see the [automatic registration walkthrough](extension-and-listener-registration.md).
-Return to the README's [suite lifecycle example](../../README.md#11-suite-lifecycle-beforesuite--aftersuite)
-or [automatic registration demo](../../README.md#13-automatic-extension-registration-serviceloader).
+Return to the README's [suite lifecycle example](../../README.md#advanced-12-suite-lifecycle)
+or [automatic registration demo](../../README.md#advanced-14-automatic-extension-registration).
 
 [⬆ Back to top](#top) · [⬅ Back to README](../../README.md)
