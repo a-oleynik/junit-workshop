@@ -1,0 +1,19 @@
+name: JUnit by tag
+run-name: 'JUnit tags — ${{ inputs.groups }}'
+on:
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: 'JUnit tags (e.g. smoke or smoke | regression)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  by-tag:
+    uses: ./.github/workflows/maven-tests.yml
+    with:
+      groups: ${{ inputs.groups }}
+      by-tag: true
