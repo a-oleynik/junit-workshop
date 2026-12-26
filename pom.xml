@@ -193,6 +193,18 @@
     </build>
     <profiles>
         <profile>
+            <id>filter-by-tags</id>
+            <activation>
+                <property>
+                    <name>groups</name>
+                </property>
+            </activation>
+            <properties>
+                <!-- The demonstration suite has no tagged members. -->
+                <surefire.excludes>**/*Suite.java</surefire.excludes>
+            </properties>
+        </profile>
+        <profile>
             <id>smoke</id>
             <build>
                 <plugins>

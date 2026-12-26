@@ -11,7 +11,7 @@
 - **Java:** 21 LTS (`JAVA_HOME` must point to JDK 21)
 - **Build:** Maven 3.9.12 and Gradle 9.6.0 (bundled wrappers included)
 - **IDE:** IntelliJ IDEA with Lombok plugin enabled
-- **CI:** GitHub Actions — `.github/workflows/maven.yml`, triggered manually (`workflow_dispatch`). Two jobs: `regression` (all tests, `./mvnw -B clean site`) and `by-tag` (runs only when `groups` input is provided, `./mvnw -B clean site -Dgroups={groups}`). Both upload `surefire-report` and `junit-xml-results` artifacts. Do **not** change `site` to `test`.
+- **CI:** GitHub Actions runs full regression and JUnit tag selection as separate manual workflows. Pull requests and merge queue checks compile main and test sources with Maven. See [CI / CD in README](README.md#-ci--cd) for triggers, reports and workflow files.
 
 ## How to build and test
 
@@ -127,4 +127,4 @@ Place new feature examples under `src/test/java/…/topics/`; place complete art
 - For documentation-only changes, check relative links, heading anchors, and consistency with the actual source/build files. If runnable commands are added or changed, execute the corresponding commands for both build tools.
 - Check actual test counts, callback output, and reports when these are part of the example; build success alone is not sufficient.
 - Report Maven and Gradle validation separately, including commands run, results, and any verification that could not be completed.
-- The current GitHub Actions workflow runs Maven only. It does not replace local Gradle validation.
+- The GitHub Actions workflows use Maven. Validate Gradle locally with the wrapper.
