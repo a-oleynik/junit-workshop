@@ -1020,20 +1020,36 @@ In PowerShell, use `.\` to run a wrapper from the current directory and quote th
 
 ## 🚦 CI / CD
 
-GitHub Actions uses Temurin JDK 21 and the Maven Wrapper.
+GitHub Actions uses Temurin JDK 21 and the Maven Wrapper. The Gradle commands below run the corresponding checks locally.
 
-| Workflow | Trigger | What it runs |
-|----------|---------|--------------|
-| [JUnit regression](.github/workflows/maven.yml) | Manual, no inputs | The full test suite, including untagged tests and suite examples |
-| [JUnit by tag](.github/workflows/maven-groups.yml) | Manual, requires `groups` | Tests matching a JUnit tag or tag expression, such as `smoke` or `smoke \| regression` |
-| [Pull request compilation](.github/workflows/pr-compile.yml) | Pull requests and merge queue checks | `./mvnw -B clean test-compile` compiles main and test sources without executing tests |
+### Jobs
 
-### Running tests and downloading reports
-
-1. Open **Actions** and select **JUnit regression** or **JUnit by tag**. Open **Run workflow**. For a tagged run, enter the filter in **groups**, then start the workflow.
-2. Open the completed run and download **surefire-report** from **Artifacts**. Extract it and open `surefire.html` in a browser. **junit-xml-results** contains the raw `TEST-*.xml` files.
+| Workflow | Trigger and scope | Equivalent local Gradle command |
+|----------|-------------------|---------------------------------|
+| [JUnit regression](.github/workflows/maven.yml) | Manual, no inputs. Runs the full test suite, including untagged tests and suite examples. | `./gradlew --no-daemon clean test` |
+| [JUnit by tag](.github/workflows/maven-groups.yml) | Manual, requires `groups`. Runs tests matching the JUnit tag or tag expression you enter. | `./gradlew --no-daemon clean test -DincludeTags=smoke` (replace `smoke` with your filter) |
+| [Pull request compilation](.github/workflows/pr-compile.yml) | Automatic on pull requests and merge queue checks. Runs `./mvnw -B clean test-compile` to compile main and test sources without executing tests. | `./gradlew --no-daemon clean testClasses` |
 
 Both manual workflows call [maven-tests.yml](.github/workflows/maven-tests.yml). It runs `./mvnw -B clean test -DfailIfNoTests=true` and passes the tag filter as a single `-Dgroups` argument for tagged runs. The Maven profile activated by `-Dgroups` excludes the untagged suite examples. A failed test or a filter matching zero tests fails the run.
+
+### How to trigger
+
+1. Go to the **Actions** tab on GitHub.
+2. Select **JUnit regression** in the left panel for all tests, or **JUnit by tag** for a filtered run.
+3. Click **Run workflow** to open the form.
+4. For **JUnit by tag**, fill in the required **`groups`** field with a tag such as `smoke` or a tag expression such as `smoke | regression`.
+5. Click **Run workflow** to start the selected workflow.
+
+### Downloading the reports
+
+1. Open the completed **JUnit regression** or **JUnit by tag** run in **Actions**.
+2. Scroll to **Artifacts** and download **`surefire-report`** (HTML) or **`junit-xml-results`** (XML).
+3. Extract the archive. For the HTML report, open `surefire.html` in a browser. For XML results, use the `TEST-*.xml` files with your CI dashboard or report parser.
+
+| Artifact | Source path | Contents |
+|----------|-------------|----------|
+| `surefire-report` | `target/site/` | Maven site with the Surefire HTML report |
+| `junit-xml-results` | `target/surefire-reports/` | Raw JUnit XML results and Surefire text reports |
 
 When Surefire produces XML results, `./mvnw -B site -DskipTests` builds the HTML report from those results. Both test workflows attempt to upload available reports even on failure and retain them for 14 days.
 
