@@ -1,0 +1,59 @@
+name: Run JUnit tests
+on:
+  workflow_call:
+    inputs:
+      by-tag:
+        type: boolean
+        default: false
+      groups:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+      - name: Run JUnit tests
+        shell: bash
+        env:
+          BY_TAG: ${{ inputs.by-tag }}
+          JUNIT_TAGS: ${{ inputs.groups }}
+        run: |
+          args=()
+          if [[ "$BY_TAG" == true ]]; then
+            if ! [[ "$JUNIT_TAGS" =~ [^,[:space:]] ]]; then
+              echo "::error::Specify at least one JUnit tag."
+              exit 1
+            fi
+            args+=("-Dgroups=$JUNIT_TAGS")
+          fi
+          chmod +x mvnw
+          ./mvnw -B clean test -DfailIfNoTests=true "${args[@]}"
+      - name: Generate the Maven site from the test results
+        if: ${{ !cancelled() && hashFiles('target/surefire-reports/TEST-*.xml') != '' }}
+        run: ./mvnw -B site -DskipTests
+      - name: Upload Surefire HTML report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: surefire-report
+          path: target/site/
+          retention-days: 14
+      - name: Upload JUnit XML results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-xml-results
+          path: target/surefire-reports/
+          retention-days: 14
