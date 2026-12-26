@@ -61,6 +61,7 @@ Use this repository if you want to:
 - **learn JUnit from scratch** with a structured, step-by-step learning path
 - **understand the differences between JUnit 4, JUnit 5, and JUnit 6** — what changed and why
 - **explore runnable examples** that demonstrate JUnit features in practice
+- **work with Maven and Gradle** — run examples, filter tests, and generate reports using either build tool
 - **master advanced features** — extensions (`BeforeAllCallback`, `AfterAllCallback`, `TestWatcher`), retry strategies, parallel execution, tagging, and parameterized tests
 - **study automated testing patterns in Java** — soft assertions, data-driven tests, conditional execution, and more
 - **understand suite orchestration** — JUnit Platform's `@Suite`, `@BeforeSuite`, `@AfterSuite`, and suite-like lifecycle management via custom extensions
@@ -102,8 +103,8 @@ This repository contains examples for multiple JUnit versions, each on its own b
 
 > ℹ️ **Choose Your Build Tool:**  
 > This project supports both **Maven** and **Gradle** independently. Choose the tool you prefer (or use the included wrappers) and consistently use its corresponding commands:
-> - **Maven:** use `./mvnw` (Linux/macOS) or `mvnw.cmd` (Windows)
-> - **Gradle:** use `./gradlew` (Linux/macOS) or `gradlew.bat` (Windows)
+> - **Maven:** use `./mvnw` (Linux/macOS) or `.\mvnw.cmd` (Windows)
+> - **Gradle:** use `./gradlew` (Linux/macOS) or `.\gradlew.bat` (Windows)
 
 ```bash
 git clone https://github.com/a-oleynik/junit-workshop.git
@@ -144,18 +145,28 @@ Gradle. Do not link both models at the same time: select one build system for th
 | **IDE**           | Any                | IntelliJ IDEA is recommended                    |
 | **Lombok plugin** | Latest             | IntelliJ: *Settings → Plugins → Lombok*         |
 
-> 💡 **Maven and Gradle Wrappers included** — no local Maven or Gradle installation is required. Each wrapper
-> automatically downloads its pinned build-tool version on first run.
->
-> ```bash
-> # Linux / macOS (or Windows with Git Bash)
-> ./mvnw clean test
-> ./gradlew clean test
->
-> # Windows (Command Prompt / PowerShell)
-> mvnw.cmd clean test
-> gradlew.bat clean test
-> ```
+The repository includes both wrappers. On the first run, the wrapper downloads the build-tool version pinned by the project. From the repository root, choose the Maven or Gradle command for your shell to run all workshop tests.
+
+**Bash (Linux, macOS, or Git Bash on Windows)**
+
+```bash
+./mvnw clean test
+./gradlew clean test
+```
+
+**Windows Command Prompt**
+
+```bat
+mvnw.cmd clean test
+gradlew.bat clean test
+```
+
+**Windows PowerShell**
+
+```powershell
+.\mvnw.cmd clean test
+.\gradlew.bat clean test
+```
 
 [⬆ Back to Table of Contents](#-table-of-contents)
 
@@ -248,40 +259,40 @@ settings.gradle              # Gradle project name
 
 `topics` contains examples of individual JUnit features; `scenarios` contains complete examples that combine several features and can be referenced by multiple articles. The Calculator scenario is in `scenarios/calculator` in both main and test sources.
 
-The manual starting point is `src/main/java/…/scenarios/calculator/beforejunit/Main.java`; it uses the shared `Calculator` and leads into `CalculatorTest`.
+The manual starting point is [`Main.java`](src/main/java/com/oleynik/qa/workshop/junit/scenarios/calculator/beforejunit/Main.java); it uses the shared [`Calculator`](src/main/java/com/oleynik/qa/workshop/junit/scenarios/calculator/Calculator.java) and leads into [`CalculatorTest`](src/test/java/com/oleynik/qa/workshop/junit/scenarios/calculator/CalculatorTest.java).
 
-| Package / folder           | Feature demonstrated                                                                | Test class(es)                                                                                                   |
+| Package / folder           | Feature demonstrated                                                                | Test class(es) |
 |----------------------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| `topics/general`           | Basic assertions (`assertEquals`, `assertTrue`, `assertNull`, …)                    | `AssertTest`                                                                                                     |
-| `topics/general`           | Exception testing (`assertThrows`)                                                  | `ExceptionTest`                                                                                                  |
-| `topics/general`           | Test lifecycle (`@BeforeEach`, `@AfterEach`, `@BeforeAll`, `@AfterAll`)             | `LifecycleTest`                                                                                                  |
-| `topics/fixtures`          | Fresh/Shared Fixture and In-line/Implicit Setup                                     | `InlineFixtureTest`, `ImplicitFixtureTest`, `SharedFixtureTest`                                                  |
-| `topics/general`           | Hamcrest matchers                                                                   | `HamcrestTest`                                                                                                   |
-| `topics/general`           | Timeouts (`assertTimeout()`, `@Timeout`)                                            | `TimeoutTest`                                                                                                    |
+| `topics/general`           | Basic assertions (`assertEquals`, `assertTrue`, `assertNull`, …)                    | [`AssertTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/AssertTest.java) |
+| `topics/general`           | Exception testing (`assertThrows`)                                                  | [`ExceptionTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/ExceptionTest.java) |
+| `topics/general`           | Test lifecycle (`@BeforeEach`, `@AfterEach`, `@BeforeAll`, `@AfterAll`)             | [`LifecycleTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/LifecycleTest.java) |
+| `topics/fixtures`          | Fresh/Shared Fixture and In-line/Implicit Setup                                     | [`InlineFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/InlineFixtureTest.java), [`ImplicitFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/ImplicitFixtureTest.java), [`SharedFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/SharedFixtureTest.java) |
+| `topics/general`           | Hamcrest matchers                                                                   | [`HamcrestTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/HamcrestTest.java) |
+| `topics/general`           | Timeouts (`assertTimeout()`, `@Timeout`)                                            | [`TimeoutTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/TimeoutTest.java) |
 | `topics/general`           | Timeout thread modes and `ThreadLocal` context                                      | [`TimeoutThreadModeTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/TimeoutThreadModeTest.java) |
-| `topics/general`           | Disabling tests (`@Disabled`)                                                       | `DisabledTest`                                                                                                   |
-| `topics/general`           | Display names & name generators                                                     | `DisplayNameTest`, `DisplayNameGenerationTest`                                                                   |
-| `topics/asserts`           | JUnit grouped assertions (`assertAll`)                                              | `AssertAllTest`                                                                                                  |
-| `topics/asserts`           | AssertJ soft assertions                                                             | `SoftAssertionsAssertJTest`, `SoftAssertionsAssertJBDDTest`                                                      |
-| `topics/asserts`           | JUnit 5+ soft assert pattern                                                        | `SoftAssertTest`                                                                                                 |
-| `topics/conditional`       | Assumptions (`assumeTrue`, `assumeThat`)                                            | `AssumptionsTest`, `AssumptionsBeforeAllTest`                                                                    |
-| `topics/ddt`               | Parameterized tests — `@MethodSource`                                               | `ParameterizationTest`                                                                                           |
-| `topics/ddt`               | Parameterized tests — `@ValueSource` / `@CsvSource`                                 | `ValueSourceTest`                                                                                                |
-| `topics/ddt`               | CSV file data source (`src/test/resources/numbers.csv`)                             | `CSVParameterizationTest`                                                                                        |
-| `topics/ddt`               | TNG DataProvider integration                                                        | `DataProviderTest`                                                                                               |
-| `topics/ddt`               | JUnit Pioneer Cartesian product                                                     | `PioneerCartesianProductTest`                                                                                    |
-| `topics/nested`            | `@Nested` test classes                                                              | `NestedTest`                                                                                                     |
-| `topics/grouping`          | Tagging with `@Tag` and custom tag annotations                                      | `TagsTest`                                                                                                       |
-| `topics/order`             | Test execution ordering (`@TestMethodOrder`)                                        | `ExecutionOrderWithTest`                                                                                         |
-| `topics/extensions/basic`  | First extension (`BeforeEachCallback`, `@ExtendWith`)                               | `LoggingExtensionTest`                                                                                           |
-| `topics/extensions`        | Custom `Extension` (`@RegisterExtension`)                                           | `DBResourceExtensionTest`                                                                                        |
-| `topics/extensions`        | `TestWatcher` extension                                                             | `TestWatcherExtensionTest`                                                                                       |
-| `topics/retry`             | Retry with JUnit Pioneer (`@RetryingTest`)                                          | `RetryPioneerTest`                                                                                               |
-| `topics/retry`             | Retry with Rerunner Jupiter                                                         | `RetryRerunnerTest`                                                                                              |
-| `topics/repeat`            | `@RepeatedTest`                                                                     | `RetryRepeatedTest`                                                                                              |
-| `topics/suites`            | Suite lifecycle (`@Suite`, `@BeforeSuite`, `@AfterSuite`, `@SelectClasses`)         | `BeforeAfterSuite`, `SuiteLifecycleFirstCase`, `SuiteLifecycleSecondCase`                                        |
-| `topics/suites/extension`  | Suite-like global lifecycle via `BeforeAllCallback` + root `ExtensionContext` store | `SuiteExtensionFirstTest`, `SuiteExtensionSecondTest`                                                            |
-| `topics/suites/autodetect` | Automatic extension registration via ServiceLoader (no `@ExtendWith`)               | `AutoDetectedFirstTest`, `AutoDetectedSecondTest`                                                                |
+| `topics/general`           | Disabling tests (`@Disabled`)                                                       | [`DisabledTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/DisabledTest.java) |
+| `topics/general`           | Display names & name generators                                                     | [`DisplayNameTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/DisplayNameTest.java), [`DisplayNameGenerationTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/DisplayNameGenerationTest.java) |
+| `topics/asserts`           | JUnit grouped assertions (`assertAll`)                                              | [`AssertAllTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/asserts/AssertAllTest.java) |
+| `topics/asserts`           | AssertJ soft assertions                                                             | [`SoftAssertionsAssertJTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/asserts/SoftAssertionsAssertJTest.java), [`SoftAssertionsAssertJBDDTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/asserts/SoftAssertionsAssertJBDDTest.java) |
+| `topics/asserts`           | JUnit 5+ soft assert pattern                                                        | [`SoftAssertTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/asserts/SoftAssertTest.java) |
+| `topics/conditional`       | Assumptions (`assumeTrue`, `assumingThat`)                                            | [`AssumptionsTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/conditional/AssumptionsTest.java), [`AssumptionsBeforeAllTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/conditional/AssumptionsBeforeAllTest.java) |
+| `topics/ddt`               | Parameterized tests — `@MethodSource`                                               | [`ParameterizationTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/ParameterizationTest.java) |
+| `topics/ddt`               | Parameterized tests — `@ValueSource` / `@EnumSource`                                 | [`ValueSourceTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/ValueSourceTest.java) |
+| `topics/ddt`               | Inline and file-based CSV data ([`numbers.csv`](src/test/resources/numbers.csv))                             | [`CSVParameterizationTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/CSVParameterizationTest.java) |
+| `topics/ddt`               | TNG DataProvider integration                                                        | [`DataProviderTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/DataProviderTest.java) |
+| `topics/ddt`               | JUnit Pioneer Cartesian product                                                     | [`PioneerCartesianProductTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/PioneerCartesianProductTest.java) |
+| `topics/nested`            | `@Nested` test classes                                                              | [`NestedTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/nested/NestedTest.java) |
+| `topics/grouping`          | Tagging with `@Tag` and custom tag annotations                                      | [`TagsTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/TagsTest.java) |
+| `topics/order`             | Test execution ordering (`@TestMethodOrder`)                                        | [`ExecutionOrderWithTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/order/ExecutionOrderWithTest.java) |
+| `topics/extensions/basic`  | First extension (`BeforeEachCallback`, `@ExtendWith`)                               | [`LoggingExtensionTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/extensions/basic/LoggingExtensionTest.java) |
+| `topics/extensions`        | Custom `Extension` (`@RegisterExtension`)                                           | [`DBResourceExtensionTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/extensions/DBResourceExtensionTest.java) |
+| `topics/extensions`        | `TestWatcher` extension                                                             | [`TestWatcherExtensionTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/extensions/TestWatcherExtensionTest.java) |
+| `topics/retry`             | Retry with JUnit Pioneer (`@RetryingTest`)                                          | [`RetryPioneerTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/retry/RetryPioneerTest.java) |
+| `topics/retry`             | Retry with Rerunner Jupiter                                                         | [`RetryRerunnerTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/retry/RetryRerunnerTest.java) |
+| `topics/repeat`            | `@RepeatedTest`                                                                     | [`RetryRepeatedTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/repeat/RetryRepeatedTest.java) |
+| `topics/suites`            | Suite lifecycle (`@Suite`, `@BeforeSuite`, `@AfterSuite`, `@SelectClasses`)         | [`BeforeAfterSuite`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/BeforeAfterSuite.java), [`SuiteLifecycleFirstCase`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/SuiteLifecycleFirstCase.java), [`SuiteLifecycleSecondCase`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/SuiteLifecycleSecondCase.java) |
+| `topics/suites/extension`  | Suite-like global lifecycle via `BeforeAllCallback` + root `ExtensionContext` store | [`SuiteExtensionFirstTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/extension/SuiteExtensionFirstTest.java), [`SuiteExtensionSecondTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/extension/SuiteExtensionSecondTest.java) |
+| `topics/suites/autodetect` | Automatic extension registration via ServiceLoader (no `@ExtendWith`)               | [`AutoDetectedFirstTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/autodetect/AutoDetectedFirstTest.java), [`AutoDetectedSecondTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/autodetect/AutoDetectedSecondTest.java) |
 
 [⬆ Back to Table of Contents](#-table-of-contents)
 
@@ -308,19 +319,42 @@ build tools, and extensions.
 
 Work through these topics in order; each builds on the previous one.
 
+<a id="beginner-1-basic-assertions"></a>
+
 ### 1. Basic assertions
 
-`AssertTest`  
+[`AssertTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/AssertTest.java)
+
 Learn `assertEquals`, `assertTrue`, `assertNull`, and `fail`.
 
-### 2. Test lifecycle
+<a id="beginner-2-grouped-assertions"></a>
 
-[`LifecycleTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/LifecycleTest.java)
-Understand `@BeforeEach`, `@AfterEach`, `@BeforeAll`, `@AfterAll`.
+### 2. Grouped assertions
 
-<a id="3-fixtures-in-line-vs-implicit-setup"></a>
+[`AssertAllTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/asserts/AssertAllTest.java)
 
-### 3. Fixtures
+Use `assertAll` so multiple failures are reported together.
+
+<a id="beginner-3-test-lifecycle"></a>
+
+### 3. Test lifecycle
+
+In [`LifecycleTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/LifecycleTest.java), JUnit calls `@BeforeAll` and `@AfterAll` once for the class. Each of its two tests gets its own setup and teardown:
+
+```text
+@BeforeAll
+  @BeforeEach → test → @AfterEach
+  @BeforeEach → test → @AfterEach
+@AfterAll
+```
+
+The example prints these calls in order. The [Fixtures](#beginner-4-fixtures) examples show the state that lifecycle methods can prepare.
+
+<!-- Previous article link -->
+<a name="3-fixtures-in-line-vs-implicit-setup"></a>
+<a id="beginner-4-fixtures"></a>
+
+### 4. Fixtures
 
 [`InlineFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/InlineFixtureTest.java),
 [`ImplicitFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/ImplicitFixtureTest.java),
@@ -331,10 +365,10 @@ Lifecycle methods such as `@BeforeEach` prepare it; they are not the fixture its
 
 | Concept            | What it describes                                                    | Example                                                                                |
 |--------------------|----------------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| **Fresh Fixture**  | State created separately for each test.                              | Each example gives every test a new `ShoppingCart`.                                    |
-| **Shared Fixture** | A fixture, or part of it, reused by several tests.                   | `SharedFixtureTest` creates one immutable price catalog for the class in `@BeforeAll`. |
-| **In-line Setup**  | Preparation written directly inside the test method.                 | `InlineFixtureTest` creates the cart in each test.                                     |
-| **Implicit Setup** | Common preparation performed by a lifecycle method before each test. | `ImplicitFixtureTest` and `SharedFixtureTest` create their carts in `@BeforeEach`.     |
+| **Fresh Fixture**  | State created separately for each test.                              | Each example gives every test a new [`ShoppingCart`](src/main/java/com/oleynik/qa/workshop/junit/topics/model/ShoppingCart.java).                                    |
+| **Shared Fixture** | A fixture, or part of it, reused by several tests.                   | [`SharedFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/SharedFixtureTest.java) creates one immutable price catalog for the class in `@BeforeAll`. |
+| **In-line Setup**  | Preparation written directly inside the test method.                 | [`InlineFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/InlineFixtureTest.java) creates the cart in each test.                                     |
+| **Implicit Setup** | Common preparation performed by a lifecycle method before each test. | [`ImplicitFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/ImplicitFixtureTest.java) and [`SharedFixtureTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/fixtures/SharedFixtureTest.java) create their carts in `@BeforeEach`.     |
 
 Fresh/Shared Fixture describes reuse; In-line/Implicit Setup describes where preparation happens.
 The first two classes compare the same cart scenarios with different setup locations.
@@ -343,30 +377,25 @@ The shared example combines reusable reference data with a fresh mutable cart,
 so tests do not depend on each other's changes or execution order.
 These in-memory fixtures need no explicit teardown; external resources may need cleanup.
 
-### 4. Exception testing
+<a id="beginner-5-disabling-tests"></a>
 
-`ExceptionTest`  
-Use `assertThrows` to assert that code throws the right exception.
+### 5. Disabling tests
 
-### 5. Disabling & display names
+[`DisabledTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/DisabledTest.java) uses `@Disabled` with a reason that identifies the bug the test documents.
 
-`DisabledTest`, `DisplayNameTest`, `DisplayNameGenerationTest`  
-Skip tests cleanly and make reports human-readable.  
-`DisplayNameGenerationTest` demonstrates class-level name generators with `@DisplayNameGeneration`.
+<a id="beginner-6-display-names"></a>
 
-### 6. Grouped assertions
+### 6. Display names
 
-`AssertAllTest`  
-Use `assertAll` so multiple failures are reported together.
+[`DisplayNameTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/DisplayNameTest.java) sets individual test names with `@DisplayName`.
+[`DisplayNameGenerationTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/DisplayNameGenerationTest.java) uses `@DisplayNameGeneration` to replace underscores with spaces throughout the class.
 
-### 7. Assumptions
+<a id="beginner-7-parameterized-tests"></a>
 
-`AssumptionsTest`  
-Skip tests dynamically when preconditions aren't met.
+### 7. Parameterized tests
 
-### 8. Parameterized tests
+[`ValueSourceTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/ValueSourceTest.java), [`ParameterizationTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/ParameterizationTest.java)
 
-`ValueSourceTest`, `ParameterizationTest`  
 Drive one test method with many data rows.
 
 Use `@ParameterizedTest(name = "...")` to give each invocation a readable name in
@@ -375,7 +404,7 @@ zero-based position; `{index}` is the invocation number, starting at 1.
 For example, [`CalculatorParameterizedTest`](src/test/java/com/oleynik/qa/workshop/junit/scenarios/calculator/CalculatorParameterizedTest.java)
 uses `name = "{0} + {1} = {2}"` to show `2 + 3 = 5`. Factorial examples use
 `{0}! = {1}` with a source label. The expected value comes from the data source;
-formatting a name does not calculate or assert the result. `ValueSourceTest`
+formatting a name does not calculate or assert the result. [`ValueSourceTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/ValueSourceTest.java)
 keeps JUnit's default names: the argument values already identify each case.
 
 JUnit 6 quotes text arguments before converting them to parameter types. Numeric
@@ -383,15 +412,43 @@ CSV examples set `quoteTextArguments = false` to display numbers without quotes.
 The string example keeps the default quoting so `null` and `""` remain distinguishable.
 See [parameterized display names](https://docs.junit.org/6.2.0-M1/writing-tests/parameterized-classes-and-tests.html#display-names).
 
-### 9. Nested tests
+<a id="beginner-8-tagging"></a>
 
-`NestedTest`  
-Organise related scenarios using inner `@Nested` classes.
+### 8. Tagging
 
-### 10. Tagging
+[`TagsTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/TagsTest.java)
 
-`TagsTest`  
 Mark tests as `smoke` or `regression` and run subsets from the command line.
+
+<a id="beginner-9-exception-testing"></a>
+
+### 9. Exception testing
+
+[`ExceptionTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/ExceptionTest.java)
+
+Use `assertThrows` to assert that code throws the right exception.
+
+<a id="beginner-10-timeouts"></a>
+
+### 10. Timeouts
+
+[`TimeoutTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/TimeoutTest.java) uses `assertTimeout()` to check a block of code and `@Timeout` to set a time limit on a test method.
+
+<a id="beginner-11-assumptions"></a>
+
+### 11. Assumptions
+
+[`AssumptionsTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/conditional/AssumptionsTest.java)
+
+Skip tests dynamically when preconditions aren't met.
+
+<a id="beginner-12-nested-tests"></a>
+
+### 12. Nested tests
+
+[`NestedTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/nested/NestedTest.java)
+
+Organise related scenarios using inner `@Nested` classes.
 
 **Run all workshop tests:**
 
@@ -403,7 +460,9 @@ Mark tests as `smoke` or `regression` and run subsets from the command line.
 ./gradlew clean test
 ```
 
-### 11. HTML Report Generation
+<a id="beginner-13-html-report-generation"></a>
+
+### 13. HTML Report Generation
 
 ```bash
 # Maven
@@ -424,20 +483,29 @@ Maven writes the report to `target/site/surefire.html`; Gradle writes it to
 
 These topics assume familiarity with JUnit 5+ basics.
 
+<a id="advanced-1-custom-tag-annotations"></a>
+
 ### 1. Custom Tag Annotations
 
-`TagsTest` → `topics/grouping/tags/` package<br>
-Compose `@Tag` into reusable meta-annotations (`@Smoke`, `@Regression`).
+[`TagsTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/TagsTest.java) uses the reusable meta-annotations [`@Smoke`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/tags/Smoke.java) and [`@Regression`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/tags/Regression.java). Each wraps `@Tag` with a constant from [`Tags.java`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/tags/Tags.java).
+
+<a id="advanced-2-csv--external-data-providers"></a>
 
 ### 2. CSV & External Data Providers
 
-`CSVParameterizationTest`, `DataProviderTest`, `ParameterizationTest`  
-Load test data from CSV files and external `ArgumentsProvider` / `@MethodSource` classes.
+- [`CSVParameterizationTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/CSVParameterizationTest.java) reads inline CSV rows and [`numbers.csv`](src/test/resources/numbers.csv).
+- [`ParameterizationTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/ParameterizationTest.java) gets factorial cases from a method in [`FactorialDataProvider`](src/main/java/com/oleynik/qa/workshop/junit/topics/dataproviders/FactorialDataProvider.java) or an `ArgumentsProvider` such as [`AnotherFactorialDataProvider`](src/main/java/com/oleynik/qa/workshop/junit/topics/dataproviders/AnotherFactorialDataProvider.java). Its custom [`@ParameterizedDataSource`](src/main/java/com/oleynik/qa/workshop/junit/topics/annotations/ParameterizedDataSource.java) delegates to [`OneMoreFactorialDataProvider`](src/main/java/com/oleynik/qa/workshop/junit/topics/dataproviders/OneMoreFactorialDataProvider.java).
+- [`DataProviderTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/DataProviderTest.java) uses the TestNG-style data-provider bridge. Its external [`JUnitDataProvider`](src/main/java/com/oleynik/qa/workshop/junit/topics/dataproviders/JUnitDataProvider.java) reads the file named by [`@DataSource`](src/main/java/com/oleynik/qa/workshop/junit/topics/annotations/DataSource.java).
+
+<a id="advanced-3-cartesian-product-junit-pioneer"></a>
 
 ### 3. Cartesian Product (JUnit Pioneer)
 
-`PioneerCartesianProductTest`  
+[`PioneerCartesianProductTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/ddt/PioneerCartesianProductTest.java)
+
 Generate all combinations of parameter sets automatically.
+
+<a id="advanced-4-assertj-fluent-and-soft-assertions"></a>
 
 ### 4. AssertJ fluent and soft assertions
 
@@ -446,11 +514,13 @@ Generate all combinations of parameter sets automatically.
 Use fluent assertions and collect multiple assertion failures with soft assertions.
 These JUnit Jupiter examples register `SoftAssertionsExtension` with
 `@ExtendWith(SoftAssertionsExtension.class)`; the extension reports collected
-failures automatically after each test. `SoftAssertionsAssertJTest` receives
+failures automatically after each test. [`SoftAssertionsAssertJTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/asserts/SoftAssertionsAssertJTest.java) receives
 `SoftAssertions` as a test method parameter. The BDD example injects a
 `BDDSoftAssertions` field with `@InjectSoftAssertions` and uses `then(...)`.
 For explicit collection with `SoftAssertions.assertAll()`, see
 [`SoftAssertTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/asserts/SoftAssertTest.java).
+
+<a id="advanced-5-hamcrest-matchers"></a>
 
 ### 5. Hamcrest matchers
 
@@ -458,6 +528,8 @@ For explicit collection with `SoftAssertions.assertAll()`, see
 
 Write expressive assertions with `org.hamcrest.MatcherAssert.assertThat` and
 matchers in ordinary `org.junit.jupiter.api.Test` methods.
+
+<a id="advanced-6-custom-junit-extensions"></a>
 
 ### 6. Custom JUnit 5+ Extensions
 
@@ -469,27 +541,41 @@ followed by `Running the test body`.
 
 **Advanced extensions:**
 [`DBResourceExtensionTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/extensions/DBResourceExtensionTest.java)
-uses `@RegisterExtension` with `BeforeTestExecutionCallback` and
+registers [`DBResourceExtension`](src/main/java/com/oleynik/qa/workshop/junit/topics/extensions/DBResourceExtension.java) with `@RegisterExtension`. The extension uses `BeforeTestExecutionCallback` and
 `AfterTestExecutionCallback` to connect and disconnect a resource around the test method.
 [`TestWatcherExtensionTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/extensions/TestWatcherExtensionTest.java)
-uses `TestWatcher` to observe outcomes and `AfterAllCallback` to print a summary.
+registers [`TestWatcherExtension`](src/main/java/com/oleynik/qa/workshop/junit/topics/extensions/TestWatcherExtension.java), which uses `TestWatcher` to observe outcomes and `AfterAllCallback` to print a summary.
+
+<a id="advanced-7-test-execution-order"></a>
 
 ### 7. Test Execution Order
 
-`ExecutionOrderWithTest`  
+[`ExecutionOrderWithTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/order/ExecutionOrderWithTest.java)
+
 Control method execution order with `@TestMethodOrder` and `@Order`.
 
 This is a demonstration of the ordering API. Keep tests independent: do not use
 ordering to make one test depend on state or results produced by another.
 Each test should prepare its own fixture and pass when run on its own.
 
-### 8. Retry Strategies 
+<a id="advanced-8-retry-strategies"></a>
 
-`RetryPioneerTest` — `@RetryingTest(maxAttempts, minSuccess)` via JUnit Pioneer  
-`RetryRerunnerTest` — Rerunner Jupiter integration  
-`RetryRepeatedTest` — JUnit 5+ native `@RepeatedTest`
+### 8. Retry Strategies
 
-### 9. Parallel Execution
+- [`RetryPioneerTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/retry/RetryPioneerTest.java) uses JUnit Pioneer’s `@RetryingTest` to set the maximum number of attempts and the required number of successes.
+- [`RetryRerunnerTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/retry/RetryRerunnerTest.java) uses Rerunner Jupiter’s `@RepeatedIfExceptionsTest` to retry after selected exceptions.
+
+<a id="advanced-9-repeated-execution"></a>
+
+### 9. Repeated Execution
+
+[`RetryRepeatedTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/repeat/RetryRepeatedTest.java) uses Jupiter’s `@RepeatedTest(4)` to run a test four times, even when the first invocation passes. `RepetitionInfo` gives the current repetition number and the total.
+
+<!-- Previous article link -->
+<a name="9-parallel-execution"></a>
+<a id="advanced-10-parallel-execution"></a>
+
+### 10. Parallel Execution
 
 The shared defaults are configured in
 [`src/test/resources/junit-platform.properties`](src/test/resources/junit-platform.properties).
@@ -551,11 +637,13 @@ class MyOrderSensitiveTest { ... }
 void test_that_uses_shared_resource() { ... }
 ```
 
-> 💡 See `ExecutionOrderWithTest` in the `topics/order/` package for ordering examples used alongside parallel execution.
+> 💡 See [`ExecutionOrderWithTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/order/ExecutionOrderWithTest.java) in the `topics/order/` package for ordering examples used alongside parallel execution.
 
-### 10. Tag-based filtering
+<a id="advanced-11-tag-based-filtering"></a>
 
-Tags used in this project are `smoke` and `regression` (defined in `Tags.java`; also available as meta-annotations `@Smoke` and `@Regression`).
+### 11. Tag-based filtering
+
+Tags used in this project are `smoke` and `regression` (defined in [`Tags.java`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/tags/Tags.java); also available as meta-annotations [`@Smoke`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/tags/Smoke.java) and [`@Regression`](src/test/java/com/oleynik/qa/workshop/junit/topics/grouping/tags/Regression.java)).
 
 **Direct tag filtering (works out of the box):**
 
@@ -590,9 +678,13 @@ Gradle also supports `-DexcludeTags=TagName`; both properties may be supplied to
 > Profile IDs intentionally match the `@Tag` values — `smoke` and `regression` — so the naming is consistent
 > throughout the project.
 
-### 11. Suite Lifecycle (`@BeforeSuite` / `@AfterSuite`)
+<!-- Previous article link -->
+<a name="11-suite-lifecycle-beforesuite--aftersuite"></a>
+<a id="advanced-12-suite-lifecycle"></a>
 
-`BeforeAfterSuite` → `topics/suites/` package<br>
+### 12. Suite Lifecycle (`@BeforeSuite` / `@AfterSuite`)
+
+[`BeforeAfterSuite`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/BeforeAfterSuite.java) → `topics/suites/` package<br>
 Group multiple test classes under a single `@Suite` class.  
 Use `@BeforeSuite` and `@AfterSuite` to run setup/teardown logic that wraps the **entire** suite — not just a single
 test class.
@@ -633,10 +725,10 @@ public class BeforeAfterSuite {
 > once directly by Surefire / Gradle and once again through the suite.
 
 > **⚠️ The `@BeforeSuite` / `@AfterSuite` lifecycle only runs when the `@Suite` entry class itself is executed.**
-> `SuiteLifecycleFirstCase` and `SuiteLifecycleSecondCase` are plain Jupiter test classes — nothing stops you from
+> [`SuiteLifecycleFirstCase`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/SuiteLifecycleFirstCase.java) and [`SuiteLifecycleSecondCase`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/SuiteLifecycleSecondCase.java) are plain Jupiter test classes — nothing stops you from
 > running one of them directly (e.g. `./mvnw test -Dtest=SuiteLifecycleFirstCase`). In that case JUnit never sees
-> `BeforeAfterSuite`, so `@BeforeSuite` / `@AfterSuite` **do not execute at all**. This lifecycle is a property of the
-> suite class being launched, not of the member test classes — always run `BeforeAfterSuite` (or filter to
+> [`BeforeAfterSuite`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/BeforeAfterSuite.java), so `@BeforeSuite` / `@AfterSuite` **do not execute at all**. This lifecycle is a property of the
+> suite class being launched, not of the member test classes — always run [`BeforeAfterSuite`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/BeforeAfterSuite.java) (or filter to
 > `**/*Suite.class`) when you need the wrapping setup/teardown.
 
 > **⚙️ Build config:** `pom.xml` and `build.gradle` both declare the JUnit Platform Suite dependency and include
@@ -651,10 +743,12 @@ public class BeforeAfterSuite {
 >        <!-- version managed by junit-bom in dependencyManagement -->
 >    </dependency>
 >    ```
-> 2. `**/*Suite.java` added to Surefire `<includes>` so `BeforeAfterSuite` is automatically discovered by
+> 2. `**/*Suite.java` added to Surefire `<includes>` so [`BeforeAfterSuite`](src/test/java/com/oleynik/qa/workshop/junit/topics/suites/BeforeAfterSuite.java) is automatically discovered by
 >    `./mvnw clean test`; the equivalent Gradle include is `**/*Suite.class`.
 
-### 12. Suite-like Lifecycle via Extension (`BeforeAllCallback` + Root Store)
+<a id="advanced-13-suite-like-lifecycle"></a>
+
+### 13. Suite-like Lifecycle via Extension (`BeforeAllCallback` + Root Store)
 
 [`SuiteLikeLifecycleExtension`](src/main/java/com/oleynik/qa/workshop/junit/topics/extensions/SuiteLikeLifecycleExtension.java)
 demonstrates sharing a resource between classes that register it with `@ExtendWith`.
@@ -683,7 +777,9 @@ Run the two classes together with your chosen build tool:
 
 See [how the root-store example works and where its lifecycle ends](docs/guides/junit-lifecycle.md).
 
-### 13. Automatic Extension Registration (ServiceLoader)
+<a id="advanced-14-automatic-extension-registration"></a>
+
+### 14. Automatic Extension Registration (ServiceLoader)
 
 Register a shared extension automatically, without adding `@ExtendWith` to each test class.
 Explore [`AutoDetectedRootResourceExtension`](src/main/java/com/oleynik/qa/workshop/junit/topics/extensions/AutoDetectedRootResourceExtension.java)
@@ -691,7 +787,7 @@ and its [two demo tests](src/test/java/com/oleynik/qa/workshop/junit/topics/suit
 The [`META-INF/services/org.junit.jupiter.api.extension.Extension` file](src/test/resources/META-INF/services/org.junit.jupiter.api.extension.Extension) lists the extension's fully qualified class name.
 Setting `junit.jupiter.extensions.autodetection.enabled=true` tells Jupiter to discover and register it.
 This applies to all Jupiter test classes in that execution, so the demo profile/task selects only these two classes.
-Registration is the new feature here; resource management follows the [root-store example above](#12-suite-like-lifecycle-via-extension-beforeallcallback--root-store).
+Registration is the new feature here; resource management follows the [root-store example above](#advanced-13-suite-like-lifecycle).
 
 Run with your chosen build tool; both commands enable autodetection for the demo:
 
@@ -702,7 +798,9 @@ Run with your chosen build tool; both commands enable autodetection for the demo
 
 See [the registration walkthrough, expected output, and documentation links](docs/guides/extension-and-listener-registration.md).
 
-### 14. Timeout Thread Modes
+<a id="advanced-15-timeout-thread-modes"></a>
+
+### 15. Timeout Thread Modes
 
 [`TimeoutThreadModeTest`](src/test/java/com/oleynik/qa/workshop/junit/topics/general/TimeoutThreadModeTest.java)
 compares the two explicit thread modes of Jupiter's `@Timeout`:
@@ -770,10 +868,21 @@ Both tests should pass.
 
 ### Run a single test class
 
+**Bash**
+
 ```bash
 ./mvnw clean test -Dtest=AssertTest
-./gradlew clean test --tests "*AssertTest"
+./gradlew clean test --tests "AssertTest"
 ```
+
+**Windows PowerShell**
+
+```powershell
+.\mvnw.cmd test "-Dtest=AssertTest"
+.\gradlew.bat test --tests "AssertTest"
+```
+
+In PowerShell, use `.\` to run a wrapper from the current directory and quote the entire Maven `-D` argument.
 
 ### Run a single test method
 
