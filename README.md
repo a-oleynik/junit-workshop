@@ -1,6 +1,6 @@
 # JUnit 6, JUnit 5 & JUnit 4 — Java Tutorials, Examples & Workshops
 
-[![Java CI with Maven](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml/badge.svg)](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml)
+[![JUnit regression](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml/badge.svg)](https://github.com/a-oleynik/junit-workshop/actions/workflows/maven.yml)
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![Gradle](https://img.shields.io/badge/Gradle-9.6.0-02303A.svg)](https://gradle.org/)
@@ -176,6 +176,7 @@ gradlew.bat clean test
 
 ```text
 .github/
+├── workflows/               # Regression, tag selection, shared test steps and PR compilation
 └── copilot-instructions.md  # GitHub Copilot workspace instructions (always-on)
 .junie/
 └── guidelines.md            # JetBrains Junie project guidelines
@@ -1015,46 +1016,22 @@ In PowerShell, use `.\` to run a wrapper from the current directory and quote th
 
 ## 🚦 CI / CD
 
-This project uses **GitHub Actions** with a manually triggered workflow.
+GitHub Actions uses Temurin JDK 21 and the Maven Wrapper.
 
-### Workflow — `maven.yml`
+| Workflow | Trigger | What it runs |
+|----------|---------|--------------|
+| [JUnit regression](.github/workflows/maven.yml) | Manual, no inputs | The full test suite, including untagged tests and suite examples |
+| [JUnit by tag](.github/workflows/maven-groups.yml) | Manual, requires `groups` | Tests matching a JUnit tag or tag expression, such as `smoke` or `smoke \| regression` |
+| [Pull request compilation](.github/workflows/pr-compile.yml) | Pull requests and merge queue checks | `./mvnw -B clean test-compile` compiles main and test sources without executing tests |
 
-Triggered manually from **Actions → Run workflow** on GitHub.
+### Running tests and downloading reports
 
-| Input    | Required | Description                                                                               |
-|----------|----------|-------------------------------------------------------------------------------------------|
-| `groups` | No       | Tag filter for the by-tag job (e.g. `smoke`, `regression`). Leave empty to skip that job. |
+1. Open **Actions** and select **JUnit regression** or **JUnit by tag**. Open **Run workflow**. For a tagged run, enter the filter in **groups**, then start the workflow.
+2. Open the completed run and download **surefire-report** from **Artifacts**. Extract it and open `surefire.html` in a browser. **junit-xml-results** contains the raw `TEST-*.xml` files.
 
-### Jobs
+Both manual workflows call [maven-tests.yml](.github/workflows/maven-tests.yml). It runs `./mvnw -B clean test -DfailIfNoTests=true` and passes the tag filter as a single `-Dgroups` argument for tagged runs. The Maven profile activated by `-Dgroups` excludes the untagged suite examples. A failed test or a filter matching zero tests fails the run.
 
-| Job          | Name                   | Runs when                             | Maven command                            | Equivalent Gradle command                                  |
-|--------------|------------------------|---------------------------------------|------------------------------------------|------------------------------------------------------------|
-| `regression` | Regression — all tests | Always                                | `./mvnw -B clean site`                   | `./gradlew --no-daemon clean test`                         |
-| `by-tag`     | By tag — `{groups}`    | Only when `groups` input is filled in | `./mvnw -B clean site -Dgroups={groups}` | `./gradlew --no-daemon clean test -DincludeTags={groups}`  |
-
-The current GitHub Actions workflow executes the Maven commands; the Gradle column shows the equivalent commands for
-local use or for adding a Gradle-based workflow later.
-
-Each job uploads two artifacts after completion — including on failure (`if: always()`):
-
-| Artifact                                        | Source path                | Contents                                                               |
-|-------------------------------------------------|----------------------------|------------------------------------------------------------------------|
-| `surefire-report` / `surefire-report-{tag}`     | `target/site/`             | Full HTML report — open `surefire.html` in a browser                   |
-| `junit-xml-results` / `junit-xml-results-{tag}` | `target/surefire-reports/` | Raw JUnit XML files — compatible with CI dashboards and report parsers |
-
-### How to trigger
-
-1. Go to the **Actions** tab on GitHub
-2. Select **Java CI with Maven** in the left panel
-3. Click **Run workflow**
-4. Optionally fill in the **`groups`** field (e.g. `smoke`) to also run the by-tag job
-5. Click **Run workflow**
-
-### Downloading the reports
-
-1. Click the completed workflow run
-2. Scroll to **Artifacts** → download **`surefire-report`** (HTML) or **`junit-xml-results`** (XML)
-3. Open `surefire.html` in a browser
+When Surefire produces XML results, `./mvnw -B site -DskipTests` builds the HTML report from those results. Both test workflows attempt to upload available reports even on failure and retain them for 14 days.
 
 ### Generating the report locally
 
