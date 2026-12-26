@@ -111,6 +111,6 @@ JUnit 5/6 can share resources through a Jupiter root-context store.
 JUnit 4's suite rules address a similar setup/cleanup task with different boundaries.
 See [external listener registration](extension-and-listener-registration.md) for build-tool observation.
 
-[Back to the README suite example](../../README.md#12-test-suite-beforesuite--aftersuite-emulation)
+[Back to the README suite example](../../README.md#advanced-13-suite-lifecycle)
 
 [⬆ Back to top](#top) · [⬅ Back to README](../../README.md)

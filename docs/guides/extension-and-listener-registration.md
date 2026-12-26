@@ -131,6 +131,6 @@ JUnit 4 has no Jupiter extension autodetection API.
 - [Gradle 9.6 TestListener](https://docs.gradle.org/9.6.0/javadoc/org/gradle/api/tasks/testing/TestListener.html)
 - [Gradle 9.6 Test task](https://docs.gradle.org/9.6.0/dsl/org.gradle.api.tasks.testing.Test.html)
 
-[Back to the README listener example](../../README.md#13-external-listener-registration-maven-and-gradle)
+[Back to the README listener example](../../README.md#advanced-14-external-listener-registration)
 
 [⬆ Back to top](#top) · [⬅ Back to README](../../README.md)
